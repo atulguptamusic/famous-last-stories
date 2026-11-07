@@ -512,6 +512,8 @@ def _claude_worker(cfg,prompt,out,log,model,effort,minutes,schema,images,readonl
     if resume_session is not None:
         prompt+=('\n\nCONTINUATION NOTE: the earlier worker session cannot be resumed on this backend. Rebuild context from the run '
                  'directory, its logs and retained evidence on disk; do not repeat completed work without cause.')
+    prompt+=('\n\nTIMESTAMPS: never estimate or round times. For every timestamp you write (reviewedAt, checkedAt, '
+             'createdAt and similar), run `date -u +%Y-%m-%dT%H:%M:%S.%6NZ` at that moment and use its exact output.')
     cmd=_claude_command(cfg,model,effort,schema,readonly)
     env=dict(os.environ)
     token_file=cfg.get('oauthTokenFile')
