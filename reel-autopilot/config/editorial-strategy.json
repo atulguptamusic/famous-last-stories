@@ -1,0 +1,36 @@
+{
+  "artistMix": [
+    {
+      "artist": "Prince",
+      "dailyCount": 1
+    },
+    {
+      "artist": "Freddie Mercury",
+      "dailyCount": 2
+    },
+    {
+      "artist": "The Beatles",
+      "dailyCount": 3
+    }
+  ],
+  "hookGuidance": [
+    "Retain fresh, source-verifiable musical details and human stories, native audio within five seconds, one complete payoff and the source-supported 25–35-second default.",
+    "Continue only the existing exploratory opening-sentence hypothesis: observable detail versus factual curiosity. Limit to six fresh Beatles stories over 72 hours, planned three per arm; hold duration band, native-audio timing, captions and music treatment steady. Compare separately within each platform after maturation. Three per arm is inconclusive; different stories remain a confounder. Add no second hypothesis."
+  ],
+  "changes": [
+    "Apply for 72 hours from coordinator adoption. Retain owner-artist-focus-v3 and its Prince/Freddddie/Beatles/Beatles rotation, using the canonical Freddie Mercury name. Status at 2026-11-07T01:31:09.578814Z selects Freddie Mercury next, sequence index 1. artistMix allocates the next six ordinary opportunities; subsequent six-opportunity blocks allocate Prince/Freddie/Beatles 2/1/3 and 1/2/3. This rebases the existing rotation without evidence-based reweighting. Respect actual reservations, explicit requests and capability holds; never reset attempts. The October 23 Beatles-only focus has expired.",
+    "Preserve target six and ceiling six daily, America/New_York VPS slots 07:00, 10:00, 13:00, 16:00, 19:00 and 22:00, and the 105-minute minimum gap. Opportunities are not guaranteed releases. Missed or blocked slots remain missed; no catch-up bursts or Facebook scheduling. Only the canonical coordinator publishes and handles verified Stories after release gates pass. Preserve resource gates and existing automation."
+  ],
+  "keepPublicationCadence": true,
+  "rationale": "Reviewed validated report 20261107T013001.100964Z, captured 2026-11-07T01:31:16.649347+00:00, and reproduced cohort metrics from its summary.json; all four recorded reconciliation checks pass. YouTube current/prior cohorts contain 26/35 uploads published October 25–31/October 18–24: median first-three-complete-Pacific-date views 499/564 (-11.5%); median shares per 1,000 engaged views 0/0, so percentage change is undefined. Beatles cohorts contain 12/18 posts, with median views 906/554 and share rates 0.6519/0.3805. These comparisons do not show the required joint deterioration. Facebook has nine 72±3-hour snapshots overall and zero qualifying snapshots in either report comparison window. Retain the authorized mix and existing bounded hypothesis; lifetime leaders and period totals do not justify reallocation. Tools were used only for reads; no files or social accounts changed.",
+  "uncertainties": [
+    "Prince YouTube current/prior mature counts are 9/9; Freddie counts are 4/8. These comparisons are inconclusive. Facebook's nine age-aligned snapshots are also inconclusive, with missing historical observations remaining unknown.",
+    "Views and plays are not deduplicated reach. The literal matched-age reach-plus-share-rate trigger is unverified. Require at least ten mature posts per compared group and deterioration of at least 20% in both measures before selecting one specific creative variable as a response.",
+    "Review instructions conflict: owner prose and base authorization specify producer QA plus objective release checks without a separate reviewer; the explicitly authoritative run context, matching activation hash and current status specify independent review for new runs. Preserve supplied run-bound independent review, medium reasoning and a 20-minute limit, plus legacy producer_objective contracts. This strategy does not change review policy.",
+    "Preserve the requested verified US proxy at 23.27.60.34 with no direct fallback. Current status reports an active direct Indian-route policy instead. This read-only strategy cannot attest US-route compliance or authorize changing sealed route contracts.",
+    "Preserve at least 90% real source-tracked moving footage, exact claim-to-footage matching, source verification, recognizable artist music, approved voice-synced captions and truthful producer QA/release checks. Never duplicate posted stories, reuse clips without original commentary, sensationalize claims or copy another creator.",
+    "Facebook approximate earnings average $31.01/day for October 29–November 4; this is estimated revenue, not payout or profit. YouTube revenue is unavailable, not zero. The $50/day target is not guaranteed. Average viewed percentage is not completion, and timing, routing, creative and revenue causality remain unestablished."
+  ],
+  "basedOnReport": "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/analytics/runs/20261107T013001.100964Z/report.md",
+  "updatedAt": "2026-11-07T01:32:48.337221+00:00"
+}

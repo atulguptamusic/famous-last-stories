@@ -1,0 +1,241 @@
+[
+  {
+    "text": "Freddie Mercury’s cape doesn’t survive this music video.",
+    "support": "Opening Freddie face and cape shots establish him and the wardrobe. The ending15.3–18.3 contains the complete cape/hat-to-blue-shirt visual transformation, supporting the hook as an observable staged effect. Current actual-source visual corrections are recorded in research/visual-correction.json.",
+    "shotIds": [
+      "s01",
+      "s02",
+      "s03"
+    ],
+    "sourceClocks": [
+      {
+        "shotId": "s01",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          18.2,
+          19.4
+        ]
+      },
+      {
+        "shotId": "s02",
+        "sourceKey": "tv_comparison",
+        "sourceRangeSeconds": [
+          146.4,
+          147.83333333333334
+        ]
+      },
+      {
+        "shotId": "s03",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          4.44,
+          5.406666666666667
+        ]
+      }
+    ]
+  },
+  {
+    "text": "In Queen’s nineteen eighty-six video, A Kind of Magic, he plays a magician in a black hat and cape.",
+    "support": "Exact song/video footage; Queen-hosted feature supplies1986, staged magician premise. Apple identifies recording/song. No documentary-session or spontaneous-event claim. Exact Freddie cape views5–6.8 and10.8–12 show the top hat and red lining. Fresh same-video Queen television-transfer close-ups158–159.4 and160.2–161.6 show the magician under stock context; their modified soundtrack is excluded. Source/export narration ASR rendered staged as stage and red-lined as redline. Omit both unnecessary uncertain narrated terms; the description still explicitly identifies the video as staged. Correct remaining words with newly sealed narration, not lexical score normalization. Hat color is directly observed; avoid the unsupported top-hat shape designation. Current actual-source visual corrections are recorded in research/visual-correction.json.",
+    "shotIds": [
+      "s04tv",
+      "s04",
+      "s05tv",
+      "s06tv",
+      "s06",
+      "s10",
+      "s07",
+      "s08",
+      "s05",
+      "s09",
+      "s12"
+    ],
+    "sourceClocks": [
+      {
+        "shotId": "s04tv",
+        "sourceKey": "tv_comparison",
+        "sourceRangeSeconds": [
+          158,
+          160.26666666666668
+        ]
+      },
+      {
+        "shotId": "s04",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          0,
+          0.6666666666666666
+        ]
+      },
+      {
+        "shotId": "s05tv",
+        "sourceKey": "tv_comparison",
+        "sourceRangeSeconds": [
+          154.88,
+          155.84666666666666
+        ]
+      },
+      {
+        "shotId": "s06tv",
+        "sourceKey": "tv_comparison",
+        "sourceRangeSeconds": [
+          156,
+          157.0
+        ]
+      },
+      {
+        "shotId": "s06",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          10.8,
+          11.566666666666668
+        ]
+      },
+      {
+        "shotId": "s10",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          5.4,
+          6.6000000000000005
+        ]
+      },
+      {
+        "shotId": "s07",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          11.56,
+          12.16
+        ]
+      },
+      {
+        "shotId": "s08",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          3.48,
+          4.446666666666666
+        ]
+      },
+      {
+        "shotId": "s05",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          2.12,
+          2.7866666666666666
+        ]
+      },
+      {
+        "shotId": "s09",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          6.6,
+          7.633333333333333
+        ]
+      },
+      {
+        "shotId": "s12",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          14.52,
+          15.186666666666666
+        ]
+      }
+    ]
+  },
+  {
+    "text": "First, the band changes into their stage outfits.",
+    "support": "Original native window shows Roger before in cap/coat and after in sunglasses/black leather. Other exact-video band views and Queen-hosted feature establish the broader band transformation. No real-world magical claim. Current actual-source visual corrections are recorded in research/visual-correction.json.",
+    "shotIds": [
+      "n01a",
+      "n01b",
+      "s04",
+      "s05",
+      "s08",
+      "s07"
+    ],
+    "sourceClocks": [
+      {
+        "shotId": "n01a",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          8,
+          8.833333333333334
+        ]
+      },
+      {
+        "shotId": "n01b",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          8.833333333333334,
+          10.033333333333333
+        ]
+      },
+      {
+        "shotId": "s04",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          0,
+          0.6666666666666666
+        ]
+      },
+      {
+        "shotId": "s07",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          11.56,
+          12.16
+        ]
+      },
+      {
+        "shotId": "s08",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          3.48,
+          4.446666666666666
+        ]
+      },
+      {
+        "shotId": "s05",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          2.12,
+          2.7866666666666666
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Then Freddie gets a transformation of his own.",
+    "support": "Matching source and portrait images15.8,16.2,16.6,17.2 opened: hat/cape and outstretched hand precede the original animated flash; full body emerges in blue shirt/light trousers. Original source cut at about17.5 leads to singing close-up and needs a new crop. Current actual-source visual corrections are recorded in research/visual-correction.json.",
+    "shotIds": [
+      "sEnd",
+      "n02a",
+      "n02b"
+    ],
+    "sourceClocks": [
+      {
+        "shotId": "n02a",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          15.28,
+          17.646666666666665
+        ]
+      },
+      {
+        "shotId": "n02b",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          17.646666666666665,
+          19.279999999999998
+        ]
+      },
+      {
+        "shotId": "sEnd",
+        "sourceKey": "magic",
+        "sourceRangeSeconds": [
+          26.92,
+          29.720000000000002
+        ]
+      }
+    ]
+  }
+]

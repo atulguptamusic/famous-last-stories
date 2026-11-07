@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "properties": {
+    "artistMix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "artist": {
+            "type": "string"
+          },
+          "dailyCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "artist",
+          "dailyCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hookGuidance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2
+    },
+    "keepPublicationCadence": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "artistMix",
+    "hookGuidance",
+    "changes",
+    "keepPublicationCadence",
+    "rationale",
+    "uncertainties"
+  ],
+  "additionalProperties": false
+}

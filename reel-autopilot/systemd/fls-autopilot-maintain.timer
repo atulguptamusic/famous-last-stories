@@ -1,0 +1,11 @@
+[Unit]
+Description=VPS-only Famous Last Stories maintain trigger
+
+[Timer]
+OnCalendar=*:0/15
+AccuracySec=10s
+Persistent=false
+Unit=fls-autopilot-maintain.service
+
+[Install]
+WantedBy=timers.target

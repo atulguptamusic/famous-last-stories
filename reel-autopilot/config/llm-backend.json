@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "backend": "claude",
+  "switchedAt": "2026-11-07T21:05:00Z",
+  "exactUserInstruction": "we dont have codex anymore i want to use full claude now / Allow full automatic",
+  "cli": "/usr/bin/claude",
+  "defaultModel": "claude-opus-5-5",
+  "modelMap": {
+    "gpt-6.1-sol": "claude-opus-5-5",
+    "gpt-6.1-terra": "claude-opus-5-5"
+  },
+  "effortMap": {},
+  "oauthTokenFile": "/home/codexmobile/.secure/claude-oauth-token",
+  "note": "Old run records keep their original model names; the coordinator maps them to the Claude model at call time. Set backend to \"codex\" to revert."
+}

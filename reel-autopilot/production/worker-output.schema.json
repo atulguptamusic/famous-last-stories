@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "READY_FOR_REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "projectPath": {
+      "type": "string"
+    },
+    "videoPath": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "durationSeconds": {
+      "type": "number"
+    },
+    "videoSha256": {
+      "type": "string"
+    },
+    "blockedReasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "projectPath",
+    "videoPath",
+    "title",
+    "durationSeconds",
+    "videoSha256",
+    "blockedReasons",
+    "reason"
+  ],
+  "additionalProperties": false
+}

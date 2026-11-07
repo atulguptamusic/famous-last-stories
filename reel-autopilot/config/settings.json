@@ -1,0 +1,50 @@
+{
+  "enabled": true,
+  "timezone": "America/New_York",
+  "displayTimezone": "Asia/Kolkata",
+  "targetDailyReels": 6,
+  "slots": [
+    "07:00",
+    "10:00",
+    "13:00",
+    "16:00",
+    "19:00",
+    "22:00"
+  ],
+  "slotBasis": "Initial US-audience timing experiment; revised only from comparable-age owner data, not assumed viral hours",
+  "producerQueueTarget": 2,
+  "minimumGapMinutes": 105,
+  "missedSlotGraceMinutes": 120,
+  "maxProductionMinutes": 95,
+  "maxReviewMinutes": 20,
+  "maxDiskMBPerProject": 350,
+  "minFreeDiskMB": 1500,
+  "analyticsEveryHours": 72,
+  "dailyDigestTime": "22:30",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "reviewModel": "gpt-6.1-sol",
+  "reviewReasoningEffort": "high",
+  "publishNowFirstRun": true,
+  "createdAt": "2026-10-03T09:43:20.565281+00:00",
+  "authorization": "config/authorization.json",
+  "maximumProductionAttemptsPerDay": 12,
+  "notifications": {
+    "firstVerifiedPublication": true,
+    "dailySummaryEastern": "22:30",
+    "analyticsEveryHours": 72,
+    "attentionOnlyOnActionableFailures": true
+  },
+  "releaseReviewMode": "producer_objective",
+  "independentReviewEnabled": false,
+  "reviewPolicyUpdatedAt": "2026-10-11T12:41:29.027855+00:00",
+  "archiveDerivedPressureOffloadEnabled": true,
+  "terminalSourceRetentionEnabled": true,
+  "terminalSourceRetentionPolicySha256": "8993d4c62046e6feaa736f2be034dbbb234f8118dd91044f4ed65a4ab7ea14c9",
+  "archiveStorageContinuityV1Enabled": true,
+  "reviewTurnedOffByOwner": {
+    "at": "2026-11-07T21:50:00Z",
+    "exactUserInstruction": "bro this was fine so much is not needed / Yes, turn it off",
+    "effect": "New runs use the existing producer_objective policy (producer QA + objective release checks, no separate AI reviewer). Runs already bound to independent review keep it."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "manual_review_handoff_finalizer_schema_fix",
+  "at": "2026-10-10T12:35:21.214201+00:00",
+  "previousModuleSha256": "dac5e272ee0489aceabf28bd9e4f30b124943d0d54a13ac4793bcbb53f963661",
+  "filesSha256": {
+    "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/scripts/control.py": "413ac9b747bddacc45337b040834aa19dba3d99c8f5bc65991c8073cbc9ff018",
+    "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/scripts/manual_review_handoff.py": "ea70196ac57e06411c872e50eee592e3cf79f928c6ad68d58ab79f10dfef8f03",
+    "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/tests/test_manual_review_handoff.py": "38de0e28f09f6136a310f6b168c705fa723b842d121d29a667068843e9a6c1b6",
+    "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/docs/manual-review-handoff-code-20261010/README.md": "0c94749a83b5a5d5752c3fc0e7d48c5cd496f5a7a3179078aece45165ef51209"
+  },
+  "focusedOfflineTests": 14,
+  "focusedTestResult": "PASS",
+  "compilation": "PASS",
+  "readOnlyActualHandoff": {
+    "status": "PASS",
+    "videoSha256": "aa56a37e1c618f69122a66ccd7b6bf0c4bc992a4ef5f8cb50da7808a56274004",
+    "boundFiles": 1329
+  },
+  "productionFilesChanged": 0,
+  "runtimeRequestsChanged": 0,
+  "liveWorkersStarted": 0,
+  "reviewReservationsCreated": 0,
+  "newAttemptsAdded": 0,
+  "publicationAuthorized": false,
+  "normalValidatorChanged": false
+}

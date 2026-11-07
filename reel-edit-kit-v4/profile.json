@@ -1,0 +1,64 @@
+{
+  "version": "4.0.1",
+  "adoption": "New foreground runs after verified3November2026 owner upgrade; historical projects unchanged",
+  "remotion": "4.0.540",
+  "caption": {
+    "font": "Noto Sans Bold",
+    "fontSize": 68,
+    "case": "sentence",
+    "activeColor": "#FFD54A",
+    "strokePx": 3,
+    "fadeMs": 65,
+    "maxWords": 6,
+    "maxLines": 2,
+    "inkSafeY": [
+      280,
+      1600
+    ],
+    "placement": "stable per phrase; declared full-motion subject protection; actual inspection required",
+    "anchors": [
+      1340,
+      1500,
+      1140,
+      350
+    ],
+    "explicitPhraseLimit": {
+      "words": 12,
+      "milliseconds": 3000,
+      "sameAudioPart": true
+    }
+  },
+  "source": {
+    "movingFootageMinimum": 0.9,
+    "maximumEnlargement": 2,
+    "framing": [
+      "portrait",
+      "context"
+    ],
+    "qualityAssessment": "inspect real detail, all primary faces/actions and motion before narration; no restored-detail claim",
+    "fullScreenDefault": true
+  },
+  "render": {
+    "fps": 30,
+    "preview": [
+      540,
+      960
+    ],
+    "delivery": [
+      1080,
+      1920
+    ],
+    "codec": "h264",
+    "crf": 18,
+    "preset": "veryfast",
+    "concurrency": 1,
+    "jpegQuality": 95
+  },
+  "publication": {
+    "producerQARequired": true,
+    "independentReviewRequired": true,
+    "coordinatorOnly": true
+  },
+  "guide": "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/FAMOUS_LAST_STORIES_EDIT_UPGRADE_20261103.md",
+  "preflight": "scripts/production_preflight.py"
+}

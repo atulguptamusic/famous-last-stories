@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "authorized": true,
+  "authorizedAt": "2026-10-03T09:43:20.565281+00:00",
+  "authorizedBy": "User in Codex thread 01a08a03-13bf-79f3-bcc8-3b311d3759f4",
+  "userInstruction": "Automate professional Famous Last Stories reels from the Codex VPS, aiming for 5–6 daily with a ceiling of 6. Use producer QA and objective release checks without a separate independent model reviewer, as explicitly requested on 11 October 2026. Preserve verified US proxy, existing accounts, immediate VPS-slot Facebook/YouTube publishing, Facebook Stories, duplicate protections, and owner reporting/analytics authorization.",
+  "autonomousCreation": true,
+  "autonomousReview": true,
+  "autonomousPublishing": true,
+  "platforms": [
+    "facebook",
+    "youtube"
+  ],
+  "requiredUploadCountry": "US",
+  "requiredExitIp": "45.56.143.125",
+  "directFallbackAllowed": false,
+  "facebookSchedulingAllowed": false,
+  "publicationMode": "immediate_at_vps_slot",
+  "maximumDailyReels": 6,
+  "targetDailyReels": 6,
+  "facebookPageId": "106862918927256",
+  "youtubeChannelId": "UCRkGptwmCfQzKp_wDEYHNzQ",
+  "youtubeShortsPlaylistId": "PLS_rpAVR3Tsw",
+  "modifyExistingPublicUploads": false,
+  "deleteAndReuploadAllowed": false,
+  "paidMediaPurchasesAllowed": false,
+  "goldAnimatedCaptionsPreviouslyAuthorized": true,
+  "notifications": {
+    "channel": "codex_chat",
+    "threadId": "01a08a03-13bf-79f3-bcc8-3b311d3759f4",
+    "dailyDigest": true,
+    "actionableFailures": true,
+    "analyticsEveryHours": 72
+  },
+  "financialTarget": {
+    "facebookUSDPerDay": 50,
+    "guaranteed": false
+  },
+  "instructionHistory": [
+    {
+      "recordedAt": "2026-10-11T12:41:29.027855+00:00",
+      "userInstruction": "Automate this project from Codex VPS: research ideas, make and review professional reels, publish at least 7–8 daily via USA proxy at chosen timing slots. Never schedule posts on Facebook. Keep user updated, Jordan dot if possible. Check performance every 2–3 days and improve. Target $50 daily Facebook earnings and YouTube growth. Start now.",
+      "maximumDailyReels": 8,
+      "targetDailyReels": 8
+    }
+  ],
+  "reviewPolicy": {
+    "mode": "producer_objective",
+    "independentReviewEnabled": false,
+    "authorizedBy": "User in Codex thread 01a08a03-13bf-79f3-bcc8-3b311d3759f4",
+    "exactUserInstruction": "bro remove these long independent review we have to post 5-6 daily",
+    "effectiveAt": "2026-10-11T12:41:29.027855+00:00"
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=VPS-only Famous Last Stories produce trigger
+
+[Timer]
+OnCalendar=*:0/15
+AccuracySec=10s
+Persistent=false
+Unit=fls-autopilot-produce.service
+
+[Install]
+WantedBy=timers.target

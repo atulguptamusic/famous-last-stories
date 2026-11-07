@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "name": "Famous Last Stories clean archival documentary",
+  "benchmark_video_ids": [
+    "W9bxHh13WMg",
+    "UZScW8s0Jhs",
+    "-M1hKGjNIk0"
+  ],
+  "benchmark_projects": [
+    "remotion-george-ringo-last-words",
+    "remotion-vanessa-thousand-miles-v5-delivery",
+    "remotion-michael-diana-cancelled-concert"
+  ],
+  "limits": {
+    "minimum_real_footage_coverage": 0.9,
+    "maximum_decorative_text_layers": 0,
+    "maximum_graphic_card_count": 0,
+    "maximum_opening_shot_seconds": 1.5,
+    "maximum_median_shot_seconds": 2.2,
+    "maximum_ordinary_shot_seconds": 2.8,
+    "maximum_caption_lines": 2
+  },
+  "required_flags": {
+    "kineticTypography": false,
+    "captionOnlyText": true,
+    "endScreen": false,
+    "contactSheetReviewed": true
+  },
+  "music_defaults": {
+    "user_requested_at": "2026-09-14",
+    "recognizable_featured_artist_recording": true,
+    "audible_from_opening": true,
+    "music_under_narration": true,
+    "prefer_instrumental_passage_under_speech": true,
+    "duck_further_under_original_dialogue": true,
+    "foreground_featured_performance_audio": true,
+    "match_named_song_at_its_reveal": true,
+    "source_track_all_recordings": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "manual_review_handoff_code_patch",
+  "at": "2026-10-10T12:26:38.099665+00:00",
+  "beforeControlSha256": "f52be00a145a4d002e4f8a005c36dd5be99e8ceee8f92320dfe993d7176d8549",
+  "filesSha256": {
+    "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/scripts/control.py": "413ac9b747bddacc45337b040834aa19dba3d99c8f5bc65991c8073cbc9ff018",
+    "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/scripts/manual_review_handoff.py": "dac5e272ee0489aceabf28bd9e4f30b124943d0d54a13ac4793bcbb53f963661",
+    "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/tests/test_manual_review_handoff.py": "3086e4cee6dc937a9ee7104a478d8268d7e841b838d4ce5fe9975251cc3ab6a3",
+    "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/docs/manual-review-handoff-code-20261010/control-before.py": "f52be00a145a4d002e4f8a005c36dd5be99e8ceee8f92320dfe993d7176d8549",
+    "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/docs/manual-review-handoff-code-20261010/README.md": "7190d6a3886bf622938bc33537538542bcbd7349593f9a44b52a5006295f7699"
+  },
+  "tests": {
+    "test_manual_review_handoff.py": 11,
+    "test_producer_resource_guard.py": 5,
+    "test_production_requests.py": 20,
+    "test_stale_resume_guard.py": 9,
+    "test_production_resume.py": 14,
+    "test_production_storage_adoption.py": 37,
+    "test_owner_completion.py": 34
+  },
+  "testResult": "PASS",
+  "compilation": "PASS",
+  "runtimeRequestsCreated": 0,
+  "liveWorkersStarted": 0,
+  "servicesStarted": 0,
+  "productionAttemptsAdded": 0,
+  "repairAttemptsAdded": 0,
+  "publicationAuthorizedByPatch": false,
+  "ephemeralFlagRemoved": true
+}

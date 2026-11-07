@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "authorized": true,
+  "enabled": true,
+  "enabledAt": "2026-10-03T18:07:42.854692+00:00",
+  "authorizedBy": "User in Codex thread 01a08a03-13bf-79f3-bcc8-3b311d3759f4",
+  "userInstruction": "i mean post it on stories alwayys post this and also future reels",
+  "existingRunIds": [
+    "20261003T140305Z"
+  ],
+  "futureReels": true,
+  "facebookPageId": "106862918927256",
+  "requiredExitIp": "45.56.143.125",
+  "requiredUploadCountry": "US",
+  "directFallbackAllowed": false,
+  "schedulingAllowed": false,
+  "maxStoryDurationSeconds": 60,
+  "publicationMode": "after_verified_reel_immediate",
+  "modifyExistingReels": false,
+  "uncertainMutationRetryAllowed": false,
+  "setupInProgress": false,
+  "maxNewStoryContainersPerSegment": 1,
+  "splitLongReels": true,
+  "currentPathVerifiedAt": "2026-10-03T18:16:52.968601+00:00",
+  "currentStoryVerifiedAt": "2026-10-03T18:17:36.872400+00:00",
+  "operationalAt": "2026-10-03T18:37:25.694254+00:00",
+  "validation": {
+    "coordinatorSuitePassed": true,
+    "storyCoordinatorTests": 20,
+    "productionTests": 83,
+    "archiveTests": 17,
+    "liveCurrentStoryVerified": true,
+    "liveUSRouteVerified": true
+  }
+}

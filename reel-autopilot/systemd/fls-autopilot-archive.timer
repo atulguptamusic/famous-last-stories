@@ -1,0 +1,11 @@
+[Unit]
+Description=Verified Famous Last Stories storage maintenance trigger
+
+[Timer]
+OnCalendar=*:5/15
+AccuracySec=10s
+Persistent=false
+Unit=fls-autopilot-archive.service
+
+[Install]
+WantedBy=timers.target

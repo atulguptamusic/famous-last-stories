@@ -1,0 +1,78 @@
+test_crashed_inflight_upload_reserves_spacing (test_coordinator.CoordinatorStateTests.test_crashed_inflight_upload_reserves_spacing) ... ok
+test_crashed_inflight_uploads_count_daily_cap (test_coordinator.CoordinatorStateTests.test_crashed_inflight_uploads_count_daily_cap) ... ok
+test_dead_producer_records_do_not_stall_queue_forever (test_coordinator.CoordinatorStateTests.test_dead_producer_records_do_not_stall_queue_forever) ... ok
+test_failed_full_analytics_refresh_has_backoff (test_coordinator.CoordinatorStateTests.test_failed_full_analytics_refresh_has_backoff) ... FAIL
+test_partial_upload_consumes_slot_and_spacing (test_coordinator.CoordinatorStateTests.test_partial_upload_consumes_slot_and_spacing) ... ok
+test_platform_quota_hold_prevents_new_dual_upload (test_coordinator.CoordinatorStateTests.test_platform_quota_hold_prevents_new_dual_upload) ... ok
+test_simultaneous_status_writes_use_distinct_tempfiles (test_coordinator.CoordinatorStateTests.test_simultaneous_status_writes_use_distinct_tempfiles) ... ERROR
+test_strategy_failure_preserves_successful_analytics_notification (test_coordinator.CoordinatorStateTests.test_strategy_failure_preserves_successful_analytics_notification) ... ERROR
+test_changed_evidence_blocks_runtime_assets (test_coordinator.PublisherGuardTests.test_changed_evidence_blocks_runtime_assets) ... ok
+test_changed_video_hash_blocks_prepare (test_coordinator.PublisherGuardTests.test_changed_video_hash_blocks_prepare) ... ok
+test_existing_attempt_blocks_duplicate_prepare (test_coordinator.PublisherGuardTests.test_existing_attempt_blocks_duplicate_prepare) ... ok
+test_generated_manifests_never_schedule (test_coordinator.PublisherGuardTests.test_generated_manifests_never_schedule) ... ok
+test_timeout_stops_descendant_that_ignores_sigterm (test_coordinator.PublisherGuardTests.test_timeout_stops_descendant_that_ignores_sigterm) ... ok
+test_timeout_stops_uploader_descendants (test_coordinator.PublisherGuardTests.test_timeout_stops_uploader_descendants)
+Real local processes demonstrate wrapper-timeout behavior; no network. ... ok
+test_attempted_slot_not_reused_even_without_ledger (test_coordinator.ScheduleTests.test_attempted_slot_not_reused_even_without_ledger) ... ok
+test_cap_counts_local_day_not_utc (test_coordinator.ScheduleTests.test_cap_counts_local_day_not_utc) ... ok
+test_initial_authorized_run_is_once (test_coordinator.ScheduleTests.test_initial_authorized_run_is_once) ... ok
+test_minimum_gap_spans_midnight (test_coordinator.ScheduleTests.test_minimum_gap_spans_midnight) ... ok
+test_missed_slot_expires_without_burst (test_coordinator.ScheduleTests.test_missed_slot_expires_without_burst) ... ok
+test_slot_uses_eastern_dst_offset (test_coordinator.ScheduleTests.test_slot_uses_eastern_dst_offset) ... ok
+
+======================================================================
+ERROR: test_simultaneous_status_writes_use_distinct_tempfiles (test_coordinator.CoordinatorStateTests.test_simultaneous_status_writes_use_distinct_tempfiles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/tests/test_coordinator.py", line 79, in test_simultaneous_status_writes_use_distinct_tempfiles
+    for future in futures:future.result()
+                          ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/scripts/control.py", line 16, in write
+    q=p.with_suffix(p.suffix+'.tmp');q.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n');q.replace(p)
+                                                                                                  ^^^^^^^^^^^^
+  File "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/tests/test_coordinator.py", line 76, in synchronized_replace
+    return original(source,destination)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1378, in replace
+    os.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpcq_6dl04/reel-autopilot/state/status.json.tmp' -> '/tmp/tmpcq_6dl04/reel-autopilot/state/status.json'
+
+======================================================================
+ERROR: test_strategy_failure_preserves_successful_analytics_notification (test_coordinator.CoordinatorStateTests.test_strategy_failure_preserves_successful_analytics_notification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/tests/test_coordinator.py", line 130, in test_strategy_failure_preserves_successful_analytics_notification
+    result=C.maintain()
+           ^^^^^^^^^^^^
+  File "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/scripts/control.py", line 193, in maintain
+    adapt_strategy(c)
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+RuntimeError: simulated strategy worker failure
+
+======================================================================
+FAIL: test_failed_full_analytics_refresh_has_backoff (test_coordinator.CoordinatorStateTests.test_failed_full_analytics_refresh_has_backoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/tests/test_coordinator.py", line 124, in test_failed_full_analytics_refresh_has_backoff
+    self.assertEqual(sum('refresh' in c for c in calls),1,'An API failure must not trigger a full audit at every maintenance wake')
+AssertionError: 2 != 1 : An API failure must not trigger a full audit at every maintenance wake
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.260s
+
+FAILED (failures=1, errors=2)

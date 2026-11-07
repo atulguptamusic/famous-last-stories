@@ -1,0 +1,149 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "BLOCKED"
+      ]
+    },
+    "reviewedAt": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "independent_codex_reviewer"
+          ]
+        },
+        "runId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "runId"
+      ],
+      "additionalProperties": false
+    },
+    "videoSha256": {
+      "type": "string"
+    },
+    "artifactReviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "contact_sheet",
+              "opening",
+              "middle",
+              "ending",
+              "cover"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "file",
+          "sha256",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidenceHashes": {
+      "type": "object",
+      "properties": {
+        "sourceAudit": {
+          "type": "string"
+        },
+        "speechAudit": {
+          "type": "string"
+        },
+        "captionLayout": {
+          "type": "string"
+        },
+        "postDraft": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sourceAudit",
+        "speechAudit",
+        "captionLayout",
+        "postDraft"
+      ],
+      "additionalProperties": false
+    },
+    "claimsReviewed": {
+      "type": "boolean"
+    },
+    "sourceMapReviewed": {
+      "type": "boolean"
+    },
+    "captionsReviewed": {
+      "type": "boolean"
+    },
+    "audioEvidenceReviewed": {
+      "type": "boolean"
+    },
+    "metadataReviewed": {
+      "type": "boolean"
+    },
+    "unresolvedIssues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "status",
+    "reviewedAt",
+    "reviewer",
+    "videoSha256",
+    "artifactReviews",
+    "evidenceHashes",
+    "claimsReviewed",
+    "sourceMapReviewed",
+    "captionsReviewed",
+    "audioEvidenceReviewed",
+    "metadataReviewed",
+    "unresolvedIssues",
+    "limitations",
+    "summary"
+  ],
+  "additionalProperties": false
+}

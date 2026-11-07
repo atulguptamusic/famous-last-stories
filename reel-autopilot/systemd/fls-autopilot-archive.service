@@ -1,0 +1,17 @@
+[Unit]
+Description=Verified private archive for published Famous Last Stories reels
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/codexmobile/Documents/Codex/2026-07-10/update-yourself
+ExecStart=/usr/bin/python3 /home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/scripts/archive_runner.py
+Environment=PATH=/home/codexmobile/.local/bin:/usr/local/bin:/usr/bin:/bin
+UMask=0077
+Nice=12
+TimeoutStartSec=40min
+TimeoutStopSec=25s
+KillMode=control-group
+MemoryMax=2G
+CPUQuota=150%

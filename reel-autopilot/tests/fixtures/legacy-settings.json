@@ -1,0 +1,40 @@
+{
+  "enabled": true,
+  "timezone": "America/New_York",
+  "displayTimezone": "Asia/Kolkata",
+  "targetDailyReels": 8,
+  "slots": [
+    "07:00",
+    "09:00",
+    "11:00",
+    "13:00",
+    "15:00",
+    "17:00",
+    "19:00",
+    "21:00"
+  ],
+  "slotBasis": "Initial US-audience timing experiment; revised only from comparable-age owner data, not assumed viral hours",
+  "producerQueueTarget": 2,
+  "minimumGapMinutes": 105,
+  "missedSlotGraceMinutes": 75,
+  "maxProductionMinutes": 95,
+  "maxReviewMinutes": 20,
+  "maxDiskMBPerProject": 350,
+  "minFreeDiskMB": 1500,
+  "analyticsEveryHours": 72,
+  "dailyDigestTime": "22:30",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "reviewModel": "gpt-6.1-sol",
+  "reviewReasoningEffort": "high",
+  "publishNowFirstRun": true,
+  "createdAt": "2026-10-03T09:43:20.565281+00:00",
+  "authorization": "config/authorization.json",
+  "maximumProductionAttemptsPerDay": 12,
+  "notifications": {
+    "firstVerifiedPublication": true,
+    "dailySummaryEastern": "22:30",
+    "analyticsEveryHours": 72,
+    "attentionOnlyOnActionableFailures": true
+  }
+}

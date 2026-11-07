@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-03T16:29:10.175962+00:00",
+  "version": "4.0.540",
+  "kitAcceptance": "/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-edit-kit-v4/audit/acceptance.json",
+  "kitAcceptanceSha256": "6dfb0f5cc00d71f74025e3e1c83debe85c8a18c5c00b514da82d910544c8f61c",
+  "manifestSha256": "ece0d79ec210e187274cdf2b05621c9ba9d92ae99e87a244032ebdd2d966d625",
+  "lockfileSha256": "d681a0cb0b804dbfb8380890b4fab19a12f13859273983729ea9e190ffdcfff1",
+  "skills": {
+    "remotion-upgrade": "bdc0063c603753b8a2490a8ff145ba6046e905aae5e8530d55f230c5e30c4fe3",
+    "remotion-markup": "a82594faec39d4d793c8dca8a0ac7e78da74e19526da2b35d7de149cab4b2754",
+    "remotion-captions": "12bc60c9927edee35a9cfb3b27b6dba7796b5c5dda6dd3d4f5adbea7cfab6f20",
+    "remotion-studio": "f63c9c2c8674ec44245f5f4151b672415c7e0d95542b01dc187eb6c7a331a17a",
+    "remotion-saas": "b3fc86ea4ef8616a98c4f86e1c219e7d22dc7304e935510ad4a2d740e6f7d177",
+    "remotion-render": "7b01ccedaa95d3f77e25374b706f9d6d074aa99b34c1c777f2d49c09c78a29ef",
+    "remotion-multimedia": "c4be7eb52332771444462fd196656c5c1106a66a61d30027bea7825cd6e77d47",
+    "remotion-license": "1bdc998a8b182934c1947ee51f9094122d33c9f20e20f16a9000ebcc653e6adb",
+    "remotion-best-practices": "7104a4fac0ace27dff05ab88b1ae3a9dfc356e415bec710445279ebe50821d12",
+    "remotion-maps": "76810603fd237b7db07e42796d7567db2192cb5f3ed3759f76d628eaba00b370",
+    "remotion-docs": "233f22349fd4c4a596c4e1e94929684c4c7649b1f7b5fc539c1b1a92d9a007d0",
+    "remotion-create": "8950d5f67d3e954bc8a27f2f1d558cc2dfd2a2ddfca8e45c61c9737c8a27c2b5",
+    "remotion-interactivity": "7a9704d4b2d6aeb19252ef2051ab116199d928719e2de44959898dfc628f31cd"
+  },
+  "previousToolchainPreserved": true
+}

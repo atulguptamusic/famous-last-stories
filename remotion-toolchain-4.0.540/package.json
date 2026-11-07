@@ -1,0 +1,26 @@
+{
+  "name": "famous-last-stories-remotion-toolchain",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "upgrade": "remotion upgrade",
+    "versions": "remotion versions"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "@remotion/fonts": "4.0.540",
+    "@remotion/media": "4.0.540",
+    "@remotion/transitions": "4.0.540",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.540"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  },
+  "description": "Versioned Remotion dependencies for new Famous Last Stories reels"
+}
