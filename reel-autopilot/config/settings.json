@@ -12,7 +12,7 @@
     "22:00"
   ],
   "slotBasis": "Initial US-audience timing experiment; revised only from comparable-age owner data, not assumed viral hours",
-  "producerQueueTarget": 2,
+  "producerQueueTarget": 3,
   "minimumGapMinutes": 105,
   "missedSlotGraceMinutes": 120,
   "maxProductionMinutes": 95,
