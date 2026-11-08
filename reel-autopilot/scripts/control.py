@@ -3287,7 +3287,7 @@ def _share_story_locked(run_id,authorization=None):
                 # native Story URLs verbatim in the receipt, including queries.
                 links=[url] if parsed and not parsed.query and not parsed.fragment else [run['receipt']['facebook']] if run['receipt'].get('facebook') else []
                 route_label='the owner-authorized normal VPS connection' if receipt.get('normalRoutePolicy') else 'the owner-authorized one-reel normal VPS connection' if receipt.get('oneRunDirectRoute') else 'the verified US route'
-                notify('facebook-story-'+run_id+'-published','recovered','The verified Reel was also published to Facebook Stories through '+route_label+'.',links=links,reports=[str(folder/'receipt.json')])
+                notify('facebook-story-'+run_id+'-published','published','Story live: '+str(run.get('title','')),links=links,reports=[str(folder/'receipt.json')])
                 if receipt.get('ramCleanup',{}).get('status')in {'HELD','DEFERRED','COMPLETE_WITH_SAFE_HOLDS'}:
                     notify('facebook-story-'+run_id+'-ram-cleanup','attention','The Facebook Story is verified public, but its reserved RAM assets need a cleanup check. Existing publications remain verified.',reports=[str(folder/'receipt.json')])
             else:
@@ -4431,6 +4431,8 @@ def publish(immediate=None):
             pub=module('fls_auto_publisher',ROOT/'scripts/publisher.py')
             receipt=pub.publish_project(Path(run['projectPath']),run)
             run.update(status=receipt['status'],receipt=receipt,finishedAt=NOW().isoformat());put(run)
+            if str(receipt['status']).startswith('PUBLISHED_VERIFIED'):
+                notify('reel-live-'+run['id'],'published','Reel live: '+run['title'],links=[x for x in (receipt.get('facebook'),receipt.get('youtube')) if x])
             if slot=='initial-immediate' and str(receipt['status']).startswith('PUBLISHED_VERIFIED'):
                 route_label='the owner-authorized normal VPS connection' if receipt.get('normalRoutePolicy') else 'the owner-authorized one-reel normal VPS connection' if receipt.get('oneRunDirectRoute') else 'the configured US route'
                 notify('first-autonomous-publication','recovered','The first autonomous Famous Last Stories reel passed its authorized release checks and is verified public on Facebook and YouTube through '+route_label+'. Facebook scheduling was not used. Report the real links, review mode and any regional restriction noted in its receipt.',links=[receipt['facebook'],receipt['youtube']],reports=[str(ROOT/'runs'/run['id']/'run.json')])
@@ -4450,7 +4452,8 @@ def publish(immediate=None):
         # pending Story never blocks a READY Reel; its new Story can follow on
         # the next existing timer tick while archive retention protects bytes.
         if pending and story_result is None:story_result=_share_story_locked(run['id'],pending[1])
-        if immediate and str(run['status']).startswith('PUBLISHED_VERIFIED'):
+        if (ROOT/'notifications/telegram.json').is_file():pass  # the 'reel-live' message above already reported it
+        elif immediate and str(run['status']).startswith('PUBLISHED_VERIFIED'):
             route_label='the owner-authorized normal VPS connection' if run['receipt'].get('normalRoutePolicy') else 'the owner-authorized one-reel normal VPS connection' if run['receipt'].get('oneRunDirectRoute') else 'the US route'
             notify('user-immediate-publish-'+run['id'],'recovered','The release-checked reel requested now is verified public on Facebook and YouTube through '+route_label+': '+run['title'],links=[run['receipt']['facebook'],run['receipt']['youtube']],reports=[str(ROOT/'runs'/run['id']/'run.json')])
         elif str(run['status']).startswith('PUBLISHED_VERIFIED') and (ROOT/'state/owner-fresh-chat-20261020T201315Z/sleeping-owner-continuation.json').is_file():

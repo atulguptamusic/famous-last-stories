@@ -17,7 +17,9 @@ import uuid
 
 BASE = Path(__file__).resolve().parent
 WORKSPACE = BASE.parent.parent
-KINDS = {"setup", "daily_summary", "analytics_report", "attention", "recovered"}
+KINDS = {"setup", "daily_summary", "analytics_report", "attention", "recovered", "published"}
+TELEGRAM_CONFIG = BASE / "telegram.json"
+ICONS = {"published": "✅", "attention": "⚠️", "recovered": "🔧", "daily_summary": "📊", "analytics_report": "📈", "setup": "🔔"}
 ALLOWED_HOSTS = {"facebook.com", "www.facebook.com", "youtube.com", "www.youtube.com", "youtu.be"}
 SECRET = re.compile(r"https?://[^\s/@]+:[^\s/@]+@|(?:access[_ -]?token|api[_ -]?key|proxy[_ -]?password|authorization)\s*[:=]\s*\S+|Bearer\s+[A-Za-z0-9._~-]{15,}", re.I)
 
@@ -82,6 +84,36 @@ def make_message(event: dict) -> str:
     )
 
 
+def telegram_settings(path: Path = TELEGRAM_CONFIG) -> dict | None:
+    """Owner Telegram bot (8 Nov 2026). Token lives only in the workspace secret store."""
+    if not path.is_file():
+        return None
+    cfg = json.loads(path.read_text())
+    if cfg.get("enabled") is not True or not re.fullmatch(r"-?\d{1,20}", str(cfg.get("chat_id", ""))):
+        return None
+    token = json.loads(Path(cfg["token_file"]).read_text())["token"]
+    if not re.fullmatch(r"\d{5,15}:[A-Za-z0-9_-]{20,80}", token):
+        raise ValueError("Invalid Telegram token format")
+    return {"chat_id": str(cfg["chat_id"]), "token": token}
+
+
+def telegram_text(event: dict) -> str:
+    lines = [ICONS.get(event["kind"], "•") + " " + event["summary"]]
+    lines += event["links"]
+    return "\n".join(lines)[:4000]
+
+
+def telegram_send(settings: dict, text: str) -> int:
+    import urllib.parse, urllib.request
+    data = urllib.parse.urlencode({"chat_id": settings["chat_id"], "text": text, "disable_web_page_preview": "true"}).encode()
+    request = urllib.request.Request("https://api.telegram.org/bot" + settings["token"] + "/sendMessage", data=data)
+    with urllib.request.urlopen(request, timeout=20) as response:
+        body = json.loads(response.read().decode())
+    if not body.get("ok"):
+        raise RuntimeError("Telegram rejected the message")
+    return int(body["result"]["message_id"])
+
+
 def enqueue(event: dict, config_path: Path = BASE / "config.json", state_dir: Path = BASE / "state", *, runner=subprocess.run) -> dict:
     """At most one CLI attempt per event ID, including ambiguous outcomes."""
     event = validate_event(event)
@@ -94,7 +126,7 @@ def enqueue(event: dict, config_path: Path = BASE / "config.json", state_dir: Pa
                   and bool(channel.get("confirmedScheduleIds")) and bool(channel.get("verifiedAt")))
     thread_id = str(uuid.UUID(config["thread_id"]))
     binary = Path(config["codex_binary"])
-    if not binary.is_absolute() or not binary.is_file():
+    if not TELEGRAM_CONFIG.is_file() and (not binary.is_absolute() or not binary.is_file()):
         raise ValueError("codex_binary must be an existing absolute file")
     state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     digest = hashlib.sha256(event["event_id"].encode()).hexdigest()
@@ -106,6 +138,24 @@ def enqueue(event: dict, config_path: Path = BASE / "config.json", state_dir: Pa
             return {"status": "duplicate_suppressed", "event_id": event["event_id"], "previous_status": previous["status"]}
         receipt = {"status": "attempting", "created_at_utc": now(), "event": event,
                    "thread_id": thread_id, "mechanism": "codex queue", "delivery_confirmed": False}
+        telegram = telegram_settings()
+        if telegram:
+            receipt.update(mechanism="telegram bot", thread_id=None)
+            atomic_json(receipt_path, receipt)
+            try:
+                receipt["telegram_message_id"] = telegram_send(telegram, telegram_text(event))
+                receipt.update(status="sent", delivery_confirmed=True)
+            except Exception as error:  # never include the token or response body
+                receipt.update(status="failed", error_type=type(error).__name__)
+                # A later poll of the same condition may retry a failed chat message.
+                receipt_path.unlink(missing_ok=True)
+                atomic_json(BASE / "latest.json", receipt)
+                return {"status": "failed", "event_id": event["event_id"], "delivery_confirmed": False}
+            receipt["updated_at_utc"] = now()
+            atomic_json(receipt_path, receipt)
+            atomic_json(BASE / "latest.json", receipt)
+            return {"status": receipt["status"], "event_id": event["event_id"],
+                    "delivery_confirmed": receipt["delivery_confirmed"], "receipt": str(receipt_path)}
         if use_jordan:
             receipt.update(status="pending_jordan", mechanism="Jordan reporting task reads local event", thread_id=channel.get("jordanThreadId"))
             atomic_json(receipt_path, receipt)
