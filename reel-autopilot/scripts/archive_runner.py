@@ -2,7 +2,7 @@
 """Bounded archive worker for this user's verified autopilot publications only."""
 from pathlib import Path
 from datetime import datetime, timezone
-import hashlib, json, os, re, shutil, stat
+import hashlib, json, os, re, shutil, stat, subprocess, sys
 import control as C
 import library_runner as L
 import archive_storage_continuity_v1 as STORAGE_CONTINUITY
@@ -492,6 +492,19 @@ def cleanup_deferred_eligible(run, project, mp, m):
     return True
 
 
+def direct_drive_worker(project,mode,folder):
+    """Owner's own Google sign-in, no LLM; archive.py still makes every safety decision."""
+    out=folder/'result.json'
+    with (folder/'worker.log').open('ab') as log:
+        os.fchmod(log.fileno(),0o600)
+        done=subprocess.run([sys.executable,'-B',str(C.ROOT/'storage/drive_direct.py'),str(project),'--mode',mode,'--result',str(out)],stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,timeout=30*60)
+    if done.returncode!=0 or not out.is_file():
+        tail=(folder/'worker.log').read_text(errors='replace').strip().splitlines()
+        raise ValueError('Direct Drive archive held: '+(tail[-1][:400] if tail else 'no output'))
+    os.chmod(out,0o600)
+    return C.read(out)
+
+
 def record_cleanup_defer(run, project, mp, result, *, pre_worker_footprint=None, pre_worker_manifest_sha=None):
     """An explicit worker defer also needs current independent busy/proof checks."""
     if (not isinstance(result,dict) or result.get('status')!='held'
@@ -810,7 +823,10 @@ def run_archive():
                 prompt+='\n\nEXACT OWNER UPLOAD-ONLY CTIME CONTINUATION: Read protected state/archive-upload-ctime-requests/20261020T092251Z.json. Existing parts1/2 are accepted, never upload again. Refresh their known IDs and any later known ID through actual private full readback. Continue only never-attempted staged parts3/4/5 through archive.py begin-upload with --archive-lock-held, then the unchanged single upload/record/full-readback protocol. Unknown attempted/no-ID outcomes remain held. Do not repack or edit manifest/member signatures. After ALL five parts INCLUDING original restore sidecar have fresh complete private readback, invoke archive.py finish-upload-ctime <project> --archive-lock-held --apply ONCE. This calls unchanged canonical reconcile_ctime and release sequentially within one Python process, each retaining its own four guards/leases and complete verification checks. No separate tool gap or relaxed cleanup. A busy guard defers; no new producer/publisher/scheduler. Return the ordinary archive output schema truthfully.'
             if mode=='anothergirl_preconnector_continuation':
                 prompt+='\n\n'+'EXACT OWNER ANOTHER GIRL 141503 PRE-CONNECTOR RECONCILIATION: Read protected state/archive-preconnector-requests/20261015T141503Z.json and installed storage/archive_preconnector_141503_v1.py. Use only this run. The original part1 upload_attempt_at is an undispatched preflight reservation proven by the complete closed original worker transport; preserve it and every immutable seal/history record. Do not erase/reset attempts, rename remote objects, create another archive, use direct credentials, or claim an upload from an admission. If no reconstruction audit directory exists, run archive.py reconstruct-exact-preconnector-141503 <project> --archive-lock-held ONCE; it must reconstruct all original TAR/sidecar bytes exactly under actual service/four-guard/kernel-lease checks. Existing partial/failed reconstruction holds; never overwrite it. A complete existing reconstruction receipt means reuse its exact stages rather than reconstruct again. For each known remote ID use metadata and full private readback, never another upload. For each next eligible part, archive.py begin-upload <project> --part N --archive-lock-held performs the exact one-use admission. Part1 gets a separate first-actual-dispatch audit while retaining its original timestamp. Parts2–5 must remain genuinely unattempted. Parse the complete returned JSON, make exactly one connected Drive upload, immediately persist its actual returned ID with unchanged record-upload, and full verify it before advancing. Any admitted/no-ID or unknown actual transport outcome is held without replay. After every original TAR part AND original restore sidecar has actual fresh full private readback, run archive.py finish-exact-preconnector-141503 <project> --archive-lock-held --apply. That uses only unchanged canonical fresh verification, ctime reconciliation, and ordinary cleanup authority; this request itself grants no cleanup/resource/publication exception. Return the ordinary schema truthfully.'
-            result=C.worker(prompt,folder/'result.json',folder/'worker.log',c['model'],'high',30,C.ROOT/'storage/archive-worker-output.schema.json')
+            if c.get('archiveDriveDirectEnabled') is True and mode in {'initial_archive','retention_review'}:
+                result=direct_drive_worker(project,mode,folder)
+            else:
+                result=C.worker(prompt,folder/'result.json',folder/'worker.log',c['model'],'high',30,C.ROOT/'storage/archive-worker-output.schema.json')
             assert result['status'] in {'verified','offloaded'},result.get('reason','Archive held')
             assert Path(result['projectPath']).resolve()==project and Path(result['manifestPath']).resolve()==mp
             m=C.read(mp)
