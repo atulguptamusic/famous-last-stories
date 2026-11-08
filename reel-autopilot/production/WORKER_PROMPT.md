@@ -144,3 +144,5 @@ Replace the path with the actual inspected file. The image(...) helper forwards 
 
 
 MUSICAL SECTION LABELS — use “performance passage” or “native performance window” by default. Describe a specific window as a chorus, verse, bridge or solo only when reliable evidence identifies that exact source-clock interval. Song identity, natural source clocks, waveform correlation and imperfect sung-word ASR do not alone authenticate a section designation. Keep current plan, source/audio evidence and public metadata labels consistent; preserve sealed historical evidence with an explicit correction record if labels are revised.
+
+SYSTEM CODE IS READ-ONLY (owner rule, 8 Nov 2026): never create, edit or delete anything under reel-autopilot/ (scripts, production validators and prompts, config, state, notifications, tests), reel-edit-kit-v4/, the publisher template scripts or .secrets/. Work only inside your own project folder and your own /dev/shm scratch. If a coordinator, validator or kit bug blocks the reel, stop and state the exact bug and proposed fix in your final result instead of patching it.
