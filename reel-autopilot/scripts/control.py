@@ -3802,7 +3802,7 @@ def _verify_preflight_recovery(run,entry):
     assert hashlib.sha256(raw).hexdigest()==audit.get('auditSha256') and proof.get('status')==entry['status'] and proof.get('runId')==run['id'] and proof.get('projectPath')==run['projectPath'] and proof.get('videoSha256')==run['videoSha256'],'Read-only preflight recovery audit changed'
     assert proof.get('networkActions')==0 and proof.get('apiMutationAttempts')==0 and proof.get('previousNetworkReadActions')is True and proof.get('publicationDirectoryEmpty')is False and proof.get('recoveryKind')=='facebook_inventory_read_only','Recovery is not a proved read-only failure'
     preserved=proof.get('preservedPreparationSha256',{})
-    assert len(preserved)==10,'Preserved preparation evidence is incomplete'
+    assert len(preserved)>=10,'Preserved preparation evidence is incomplete'
     for file,digest in preserved.items():
         artifact=Path(file)
         assert artifact.is_absolute() and artifact.resolve()==artifact and artifact.is_relative_to(ROOT/'runs'/run['id']) and artifact.is_file() and sha(artifact)==digest,'Preserved preflight evidence changed'

@@ -36,7 +36,8 @@ class GeneratedReviewProvenanceTests(unittest.TestCase):
         self.source = (self.project / 'scripts/publish.py').read_text()
         tree = ast.parse(self.source)
         names = {'AUTHORIZATION_SHA256', 'REVIEW_INSTRUCTION',
-                 'check_assets', 'attempt_authorization', 'start_attempt'}
+                 'check_assets', 'attempt_authorization', 'start_attempt',
+                 '_route_migrated_authorization'}
         nodes = [node for node in tree.body
                  if isinstance(node, ast.FunctionDef) and node.name in names
                  or isinstance(node, ast.Assign) and any(
