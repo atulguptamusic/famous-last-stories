@@ -744,7 +744,9 @@ def run_archive():
                     terminal=C.module('fls_terminal_source_retention',C.ROOT/'scripts/terminal_source_retention.py')
                     retained=terminal.maintenance(C,L,c,archive_lock_held=True)
                 except (OSError,ValueError,KeyError,TypeError) as error:
-                    return {'status':'TERMINAL_SOURCE_RETENTION_HELD','reason':type(error).__name__,'reclaimedBytes':0}
+                    if isinstance(error,ValueError) and str(error).startswith('Canonical ') and str(error).endswith(' lock is busy'):
+                        return {'status':'DEFERRED','reason':'Source retention waits until production/publication is idle','reclaimedBytes':0}
+                    return {'status':'TERMINAL_SOURCE_RETENTION_HELD','reason':type(error).__name__+': '+str(error)[:200],'reclaimedBytes':0}
                 if retained.get('status') not in {'DISABLED','NO_TERMINAL_SOURCE_DUE'}:return retained
             library=L.guarded_call(L.maintenance,c)
             return {'status':'NO_ARCHIVE_DUE'} if library['status']=='DISABLED' else library

@@ -80,6 +80,15 @@ def _save(path, value):
             os.unlink(temporary)
 
 
+def _route_migrated(C, recorded_sha):
+    """7 Nov 2026 US-proxy migration: authorization.json changed only by the exit IP."""
+    try:
+        mig = C.module('fls_retention_route_migration', C.ROOT / 'scripts/route_migration.py')
+        return mig.accepts('authorization', recorded_sha, (C.ROOT / 'config/authorization.json').read_bytes(), C.ROOT)
+    except Exception:
+        return False
+
+
 def policy(C, c):
     if c.get('terminalSourceRetentionEnabled') is not True:
         return None
@@ -94,7 +103,8 @@ def policy(C, c):
             value.get('authorized') is not True or value.get('authorizedBy') != auth.get('authorizedBy') or
             not isinstance(value.get('exactUserInstruction'), str) or not value['exactUserInstruction'].strip() or
             value.get('workspace') != str(C.WORK) or value.get('scope') != SCOPE or
-            value.get('authorizationSha256') != C.sha(C.ROOT / 'config/authorization.json') or
+            (value.get('authorizationSha256') != C.sha(C.ROOT / 'config/authorization.json') and
+             not _route_migrated(C, value.get('authorizationSha256'))) or
             value.get('libraryConfigSha256') != C.sha(C.ROOT / 'storage/library-config.json') or
             _time(value['requestedAt']) > C.NOW()):
         raise ValueError('Explicit current owner retention authorization required')
