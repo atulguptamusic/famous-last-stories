@@ -23,6 +23,10 @@ import sys
 import tempfile
 
 
+# Exact colour-grade presets emitted by reel-edit-kit-v4/scripts/compile.py
+# (owner edit upgrade, 7 Nov 2026). Keep in sync with that kit's GRADES map.
+KIT_V4_GRADES = {'none': 'none', 'fls-warm': 'contrast(1.06) saturate(1.08) sepia(0.06) brightness(1.01)'}
+
 def digest(path):
     h = hashlib.sha256()
     with Path(path).open('rb') as f:
@@ -487,7 +491,16 @@ def validate(project, authorization, workspace=None, media_inspector=inspect_med
         # retain their shot-list format. Normalize only this exact envelope;
         # every shot/source/pacing check below still runs on the actual list.
         if isinstance(raw_timeline, dict):
-            g.require(set(raw_timeline) == {'fps', 'durationFrames', 'audio', 'shots'} and
+            # Owner edit upgrade 7 Nov 2026: reel-edit-kit-v4 compile.py adds a
+            # top-level footage-only colour "grade". Accept it only as the exact
+            # CSS filter of a known kit preset matching the plan's named grade.
+            envelope_keys = {'fps', 'durationFrames', 'audio', 'shots'}
+            if 'grade' in raw_timeline:
+                envelope_keys = envelope_keys | {'grade'}
+                plan_grade = p.get('grade', 'none')
+                g.require(plan_grade in KIT_V4_GRADES and raw_timeline['grade'] == KIT_V4_GRADES[plan_grade],
+                          'TIMELINE_PLAN', 'Compiled grade is not the exact kit preset named by the plan')
+            g.require(set(raw_timeline) == envelope_keys and
                       raw_timeline.get('fps') == p.get('fps') == 30 and
                       raw_timeline.get('durationFrames') == p.get('durationFrames'),
                       'TIMELINE_PLAN', 'Invalid compiled timeline envelope')
