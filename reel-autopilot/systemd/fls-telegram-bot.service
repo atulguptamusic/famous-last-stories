@@ -1,0 +1,17 @@
+[Unit]
+Description=Famous Last Stories owner Telegram bot (commands + read-only Claude)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot
+ExecStart=/usr/bin/python3 -B /home/codexmobile/Documents/Codex/2026-07-10/update-yourself/reel-autopilot/notifications/telegram_bot.py
+Environment=PATH=/home/codexmobile/.local/bin:/usr/local/bin:/usr/bin:/bin
+Restart=always
+RestartSec=10
+MemoryMax=1500M
+UMask=0077
+Nice=5
+
+[Install]
+WantedBy=default.target
