@@ -52,6 +52,28 @@ def main():
             return 1
         time.sleep(30)
 
+    while True:
+        rc, out = post_once(run)
+        # 8 Nov 2026: wait out the ordinary minimum gap instead of giving up.
+        try:
+            result = json.loads(out[out.index('{'):]) if '{' in out else {}
+        except ValueError:
+            result = {}
+        if result.get('status') != 'WAITING_FOR_GAP' or not result.get('nextEligibleAt'):
+            return rc
+        eligible = datetime.fromisoformat(result['nextEligibleAt']) + timedelta(seconds=45)
+        if eligible.timestamp() > deadline:
+            log('stopping: minimum gap ends after this helper\'s deadline; ordinary slot publishing still applies')
+            return rc
+        log(f'waiting for the minimum gap until {eligible.isoformat()}')
+        time.sleep(max(30, eligible.timestamp() - time.time()))
+        run = json.loads(RUN.read_text())
+        if run.get('status') != 'READY':
+            log(f"stopping: run status is {run.get('status')} after waiting")
+            return 1
+
+
+def post_once(run):
     project = Path(run['projectPath'])
     d = json.loads((project / 'delivery.json').read_text())
     now = datetime.now(timezone.utc)
@@ -89,7 +111,7 @@ def main():
     log((p.stdout or '')[-4000:])
     if p.stderr:
         log('stderr: ' + p.stderr[-2000:])
-    return p.returncode
+    return p.returncode, p.stdout or ''
 
 
 if __name__ == '__main__':

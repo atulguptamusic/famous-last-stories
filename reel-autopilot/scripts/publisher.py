@@ -400,6 +400,16 @@ def facebook_scan(title):
  baseline_path=PROJECT/'research/facebook-inventory.json'
  # Producers have also saved the same complete baseline as inventory-facebook.json (8 Nov 2026).
  if not baseline_path.exists() and (PROJECT/'research/inventory-facebook.json').is_file():baseline_path=PROJECT/'research/inventory-facebook.json'
+ if not baseline_path.exists():
+  # No baseline saved by this producer: use the newest complete same-page baseline from
+  # another project. The fresh live enumeration below must still cover every known ID.
+  candidates=[]
+  for other in PROJECT.parent.glob('remotion-auto-*/research/*.json'):
+   if other.name not in ('facebook-inventory.json','inventory-facebook.json') or other.is_symlink():continue
+   try:other_data=json.loads(other.read_text())
+   except Exception:continue
+   if other_data.get('complete') is True and str(other_data.get('pageId'))==str(PAGE_ID) and other_data.get('rows'):candidates.append((str(other_data.get('completedAt','')),str(other)))
+  if candidates:baseline_path=Path(max(candidates)[1])
  baseline=json.loads(baseline_path.read_text())
  if not baseline.get('complete') or baseline.get('pageId')!=PAGE_ID:raise RuntimeError('Known inventory baseline is not complete for the authorized account')
  known={str(row['id'])for row in baseline['rows']}
