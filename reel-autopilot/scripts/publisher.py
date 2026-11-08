@@ -384,7 +384,10 @@ def facebook_scan(title):
   next_upper=min(stamps)+1
   if next_upper>=upper:raise RuntimeError('Facebook time inventory cannot prove progress across a timestamp boundary')
   upper=next_upper
- baseline=json.loads((PROJECT/'research/facebook-inventory.json').read_text())
+ baseline_path=PROJECT/'research/facebook-inventory.json'
+ # Producers have also saved the same complete baseline as inventory-facebook.json (8 Nov 2026).
+ if not baseline_path.exists() and (PROJECT/'research/inventory-facebook.json').is_file():baseline_path=PROJECT/'research/inventory-facebook.json'
+ baseline=json.loads(baseline_path.read_text())
  if not baseline.get('complete') or baseline.get('pageId')!=PAGE_ID:raise RuntimeError('Known inventory baseline is not complete for the authorized account')
  known={str(row['id'])for row in baseline['rows']}
  if not known.issubset(seen_ids):raise RuntimeError('Fresh time inventory does not cover every previously known video')
