@@ -3223,6 +3223,12 @@ def story_scope(run,authorization):
     if authorization.get('futureReels')is not True:return False
     try:return datetime.fromisoformat(run['receipt']['verifiedAt'])>=datetime.fromisoformat(authorization['enabledAt'])
     except (KeyError,ValueError,TypeError):return False
+def _story_ip_before_route_migration(ip):
+    """Stories verified on the old US exit before the 7 Nov 2026 IP-only migration stay verified."""
+    try:
+        mig=module('fls_story_route_migration',ROOT/'scripts/route_migration.py')
+        return bool(mig.record(ROOT)) and ip==mig.OLD_IP
+    except Exception:return False
 def story_due(run,authorization):
     if not story_scope(run,authorization):return False
     folder=story_folder(run);receipt=folder/'receipt.json';state=folder/'coordinator.json'
@@ -3234,7 +3240,8 @@ def story_due(run,authorization):
             verified=(r.get('success')is True and r.get('runId')==run['id']
                       and r.get('sha256')==run['receipt']['sha256']
                       and route.get('country')=='US' and route.get('expected_ip_matched')is True
-                      and route.get('ip')==authorization['requiredExitIp'])
+                      and (route.get('ip')==authorization['requiredExitIp']
+                           or _story_ip_before_route_migration(route.get('ip'))))
             direct_path=ROOT/'scripts/normal_route_policy.py'
             direct=module('fls_story_exact_direct_route',direct_path) if direct_path.is_file() else None
             if direct and route.get('mode')=='direct':
