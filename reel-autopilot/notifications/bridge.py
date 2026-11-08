@@ -99,7 +99,9 @@ def telegram_settings(path: Path = TELEGRAM_CONFIG) -> dict | None:
 
 def telegram_text(event: dict) -> str:
     lines = [ICONS.get(event["kind"], "•") + " " + event["summary"]]
-    lines += event["links"]
+    for link in event["links"]:
+        label = "YouTube: " if "youtube.com" in link or "youtu.be" in link else "Facebook: " if "facebook.com" in link else ""
+        lines.append(label + link)
     return "\n".join(lines)[:4000]
 
 
