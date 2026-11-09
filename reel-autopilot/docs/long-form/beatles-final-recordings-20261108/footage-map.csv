@@ -1,0 +1,33 @@
+paragraph,chapter,evidence_ids,visual_requirement,acquisition_targets,local_media_path,source_in_seconds,source_out_seconds,sha256,inspection_status,editorial_constraint
+P01,1,S01;S02,Actual January and Abbey Road evidence with narration explaining release order,A01;A04;A10,,,,,NOT_ACQUIRED,Do not imply footage from one project depicts the other
+P02,1,S03,January 30 1969 rooftop band and their real audio,A01,,,,,NOT_ACQUIRED,Final public performance is not final studio recording
+P03,1,S01;S03;S09;S10;S13,Brief truthful previews of the documented stages already named,A01;A04;A08;A10,,,,,NOT_ACQUIRED,No invented final meeting imagery
+P04,2,S05;S02,January rehearsal work and filmed performance preparations,A02,,,,,NOT_ACQUIRED,Observe an actual musical process before selecting the moment
+P05,2,S02;S15,Twickenham context plus verified George departure evidence,A02;A03,,,,,NOT_ACQUIRED,Do not suggest one isolated disagreement explains the breakup
+P06,2,S02;S05,Apple session collaboration and properly dated participant recollection,A02,,,,,NOT_ACQUIRED,Later testimony must not be framed as January speech
+P07,3,S04;S03,Correct Apple rooftop and performance footage,A01,,,,,NOT_ACQUIRED,Location-selection account is retrospective
+P08,3,S03;S04,Unaltered rooftop expressions in original context,A01,,,,,NOT_ACQUIRED,Do not assign unspoken farewell intentions
+P09,3,S03;S01,Complete rooftop passage followed by truthful later-recording evidence,A01;A04,,,,,NOT_ACQUIRED,Keep musical phrase intact
+P10,4,S09;S01,Authentic dated Abbey Road session evidence,A04,,,,,NOT_ACQUIRED,No January rehearsal film labelled as Abbey Road summer sessions
+P11,4,S01;S16,George Martin interview or authentic arrangements and session records,A04,,,,,NOT_ACQUIRED,Document or still support may be necessary and must be explicit
+P12,4,S08;S16,One actually inspected demo or session comparison,A04;A07,,,,,NOT_ACQUIRED,Do not claim audible differences before listening
+P13,5,S06;S07;S15,George with exact Something and Here Comes The Sun evidence,A05;A06,,,,,NOT_ACQUIRED,Correct song and recording edition
+P14,5,S06,Authentic Something single and relevant Harrison archive,A05,,,,,NOT_ACQUIRED,No invented private confrontation or testimonial
+P15,5,S07;S08,Here Comes The Sun album sequence and exact recording,A06,,,,,NOT_ACQUIRED,No later promotional video labelled original session footage
+P16,6,S08;S17,Exact side-two sequence and verified medley material,A07,,,,,NOT_ACQUIRED,Record track sequence without creating decorative timeline cards
+P17,6,S08,The Long One trial mix compared with actual released sequence,A07,,,,,NOT_ACQUIRED,Comparison must demonstrate the narrated point
+P18,6,S08;S17,The End and Her Majesty in the correct released order,A07,,,,,NOT_ACQUIRED,No unqualified final-ever song claim
+P19,6,S08;S17,Musical conclusion with truthful contextual archive,A07;A04,,,,,NOT_ACQUIRED,Interpretation is not a documented unanimous farewell intention
+P20,7,S09,Authentic August 20 compilation or session evidence,A04,,,,,NOT_ACQUIRED,No fabricated moving footage of that session
+P21,7,S10;S11,John Wenner interview audio with verified contextual imagery,A08,,,,,NOT_ACQUIRED,Attribute later recollection and omit disputed exact September day
+P22,7,S01;S10,September album release evidence beside attributable departure testimony,A04;A08;A10,,,,,NOT_ACQUIRED,Release date does not establish public knowledge of departure
+P23,8,S02,I Me Mine January 1970 recording evidence with truthful year distinction,A09,,,,,NOT_ACQUIRED,January 1969 rehearsal footage is not January 1970 recording footage
+P24,8,S09;S02,Relevant session documentation for the different activities,A04;A09,,,,,NOT_ACQUIRED,Do not simplify later overdubs into January 3 final activity
+P25,8,S02,Verified personnel and I Me Mine session context,A09,,,,,NOT_ACQUIRED,No speculative reason for John's absence
+P26,9,S12;S13,Readable original McCartney promotional questionnaire and April news,A10,,,,,NOT_ACQUIRED,Inspect the actual scan before displaying or quoting
+P27,9,S12;S13;S10,Questionnaire qualification in context and attributable chronology,A10;A08,,,,,NOT_ACQUIRED,Do not strip uncertainty from the contemporary answer
+P28,9,S14,Verified Apple management and December 1970 filing records,A11,,,,,NOT_ACQUIRED,Filing did not complete legal dissolution
+P29,10,S02,Correct Let It Be release and exact Long And Winding Road production evidence,A10;A02,,,,,NOT_ACQUIRED,Distinguish original performances from later arrangement
+P30,10,S01;S02;S03;S09;S10;S13;S14,Concise callbacks to already established authentic evidence,A01;A04;A08;A09;A10;A11,,,,,NOT_ACQUIRED,Callbacks must have a narrative purpose
+P31,10,S01;S05,Actual collaborative work in its verified original context,A02;A04,,,,,NOT_ACQUIRED,Closing interpretation must not fabricate repaired relationships
+P32,10,S01;S05;S10,Genuine final selected source shot with complete audio endpoint,A01;A02;A07,,,,,NOT_ACQUIRED,No branded end screen or truncated payoff
